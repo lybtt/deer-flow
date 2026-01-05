@@ -252,17 +252,6 @@ function appendMessage(message: Message) {
   useStore.getState().appendMessage(message);
 }
 
-function updateMessage(message: Message) {
-  if (
-    getOngoingResearchId() &&
-    message.agent === "reporter" &&
-    !message.isStreaming
-  ) {
-    useStore.getState().setOngoingResearch(null);
-  }
-  useStore.getState().updateMessage(message);
-}
-
 function getOngoingResearchId() {
   return useStore.getState().ongoingResearchId;
 }
@@ -466,7 +455,7 @@ export function useLastFeedbackMessageId() {
         const lastMessage = state.messages.get(
           state.messageIds[state.messageIds.length - 1]!,
         );
-        if (lastMessage && lastMessage.finishReason === "interrupt") {
+        if (lastMessage?.finishReason === "interrupt") {
           return state.messageIds[state.messageIds.length - 2];
         }
       }
